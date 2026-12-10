@@ -20,6 +20,8 @@
    8. Heading Icons
    9. Links with a Trailing Icon
    10. Event Details
+   11. Centered Illustration
+   12. Illustration Beside a Paragraph
 ============================================================================= */
 
 /* ========================================
@@ -289,4 +291,66 @@
    (such as "Take a look at ... ahead of time:") */
 .main-content ul[data-event-start] + * {
     margin-top: var(--spacing-xl);
+}
+
+/* ========================================
+   11. Centered Illustration
+   ======================================== */
+
+/* A standalone illustration centered under a paragraph. The site's image reset
+   makes images block-level, and text-align does not center a block-level image,
+   so the image itself gets auto side margins. The wrapper has the same 60ch cap
+   as the paragraphs (section 3), so the image centers under the text, not in
+   the wider column beside it. Add the theme-icon class to a single-color SVG so
+   it changes color with the theme. */
+.main-content .illustration-center {
+    max-width: 60ch;
+    text-align: center; /* centers the caption under the image */
+    margin: var(--spacing-xl) 0;
+}
+
+.main-content .illustration-center img {
+    display: block;
+    margin-inline: auto;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Space between the illustration and its caption */
+.main-content .illustration-center .text-small-muted {
+    margin-top: var(--spacing-sm);
+}
+
+/* ========================================
+   12. Illustration Beside a Paragraph
+   ======================================== */
+
+/* A small illustration to the left of a paragraph, vertically centered on it.
+   The image keeps its size (flex-shrink: 0) and the paragraph keeps its 60ch
+   cap from section 3. On small screens the image stacks above the paragraph.
+   Add the theme-icon class to a single-color SVG so it changes color with the
+   theme. */
+.main-content .illustration-side {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+    margin: var(--spacing-md) 0;
+}
+
+.main-content .illustration-side img {
+    display: block;
+    flex-shrink: 0;
+    max-width: 100%;
+    height: auto;
+}
+
+.main-content .illustration-side p {
+    margin: 0;
+}
+
+@media (max-width: 40em) {
+    .main-content .illustration-side {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }
