@@ -22,6 +22,7 @@
    10. Event Details
    11. Centered Illustration
    12. Illustration Beside a Paragraph
+   13. List Item Spacing
 ============================================================================= */
 
 /* ========================================
@@ -353,4 +354,19 @@
         flex-direction: column;
         align-items: flex-start;
     }
+}
+/* ========================================
+   13. List Item Spacing
+   ======================================== */
+
+/* Lists with no bullets that sit directly in a page section (Agenda, Notes from
+   past events) get a little more space between items than the 0.1em that
+   typography.css gives every .list-unstyled list. The timeline list is not
+   directly in a section, so it keeps its own spacing. */
+.main-content section > .list-unstyled > li {
+    margin-bottom: var(--spacing-sm);
+}
+
+.main-content section > .list-unstyled > li:last-child {
+    margin-bottom: 0;
 }
